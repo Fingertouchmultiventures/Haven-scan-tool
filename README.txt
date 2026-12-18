@@ -6,7 +6,9 @@ HOW TO INSTALL
 3. Menu (three dots) > Install app, or Add to Home screen. It then opens full screen like a normal app.
 
 WHAT IS INSIDE
-- Scan: live camera (photo and panorama), auto enhance, import, merge bar for many pictures
+- Scan: live camera (photo and panorama), green outline on the page it finds, auto-crop to the page edges,
+  optional auto-shoot when held steady, auto enhance, import, merge bar for many pictures
+- Crop & straighten: drag four corners or edge dots, Auto-detect, Whole page, Rotate (page editor or Tools tab)
 - Convert: JPG, PNG, WEBP, PDF, Word, PowerPoint, TXT, Markdown, HTML, CSV, Excel, and "My scanned pages"
 - Read text from scans (OCR), print, share, save
 - QR scanner, page marks (pen, text, signature, erase), Prepare, Extract

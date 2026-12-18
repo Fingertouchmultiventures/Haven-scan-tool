@@ -1,0 +1,13 @@
+.finder #detCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.finder .detchip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.62);color:#fff;padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:650;pointer-events:none;white-space:nowrap}
+.finder .detchip.ok{background:rgba(18,140,88,.9)}
+.ctool{position:fixed;inset:0;z-index:70;background:#0B0F14;color:#E7ECF3;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ctool .cthd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px max(12px,env(safe-area-inset-left,0px)) 8px max(12px,env(safe-area-inset-right,0px))}
+.ctool .cthd b{font-size:15px;font-weight:700}
+.ctstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ctbox{position:relative;touch-action:none;flex:none}
+.ctbox canvas{position:absolute;left:0;top:0;display:block}
+.ctbox #ctOv{touch-action:none;cursor:crosshair}
+.ctbox #ctLoupe{position:absolute;top:8px;width:120px;height:120px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.55);pointer-events:none;z-index:3}
+.ctinfo{min-height:20px;padding:4px 16px;text-align:center;font-size:13px;color:#B9C4D3}
+.ctbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 12px 14px}
