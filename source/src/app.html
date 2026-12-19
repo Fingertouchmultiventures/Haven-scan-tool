@@ -1,5 +1,5 @@
 <title>Haven Scan Tool</title>
-<meta name="claude:search" content="Haven Scan Tool is a document scanner and toolkit for phones. Scan pages with the camera, which finds the page edges and crops to them (with a manual crop tool), read QR codes and barcodes, mark up pages with a pen, highlighter, text and signature, add page numbers and watermarks, extract pages, read text from scans, print, and convert between PDF, images, Word, Excel, PowerPoint and text. Similar to Adobe Scan, CamScanner and iLovePDF.">
+<meta name="claude:search" content="Haven Scan Tool is a document scanner and toolkit for phones. Scan pages with the camera, which finds the page edges and crops to them (with a manual crop tool), read QR codes and barcodes, mark up pages with a pen, highlighter, text and signature, add page numbers and watermarks, extract pages, read text from scans, print, and convert between PDF, images, Word, Excel, PowerPoint and text. Similar to Adobe Scan, CamScanner and iLovePDF. Send or share scans by email, WhatsApp, Bluetooth, Xender or print.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one-screen app. Header, scrolling view, bottom nav. Cool slate neutrals, cobalt accent. */
@@ -267,6 +267,20 @@ a.btn{text-decoration:none}
 .ctbox #ctLoupe{position:absolute;top:8px;width:120px;height:120px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.55);pointer-events:none;z-index:3}
 .ctinfo{min-height:20px;padding:4px 16px;text-align:center;font-size:13px;color:#B9C4D3}
 .ctbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 12px 14px}
+.btn.shbig{display:flex;width:100%;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;padding:14px 16px;height:auto;min-height:44px;flex:0 0 auto;white-space:normal;line-height:1.3}
+.shbig span{font-size:16px;font-weight:700}
+.shbig small{font-size:12.5px;font-weight:500;opacity:.92;line-height:1.35;white-space:normal}
+.shh{margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.shtile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;padding:12px 6px;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:14px;color:var(--ink)}
+.shtile .e{font-size:24px;line-height:1.1}
+.shtile b{font-size:13px;font-weight:650;line-height:1.2}
+.shtile small{font-size:11.5px;color:var(--muted);line-height:1.25}
+.shtile.hot{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.shn{margin:-4px 0 0}
+.shpc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 8px;font-size:13.5px;line-height:1.45}
+.shpc ol{margin:0 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.sheet .bd>*{flex-shrink:0}
 </style>
 
 <header class="top">
@@ -1231,13 +1245,6 @@ async function saveBlob(name,blob){
   setTimeout(()=>URL.revokeObjectURL(u),30000);return true;
 }
 async function saveAll(items){let ok=false;for(const it of items){ok=(await saveBlob(it.name,it.blob))||ok;await new Promise(r=>setTimeout(r,250))}if(ok)toast('Saved. Look in your Downloads folder.')}
-async function shareItems(items){
-  const fs=items.map(f=>new File([f.blob],f.name,{type:f.blob.type||MIME[f.name.split('.').pop()]}));
-  try{
-    if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs,title:fs[0].name});return}
-  }catch(e){if(e&&e.name==='AbortError')return}
-  toast('Sharing is not available here. Use Save, then share from your Files app.');
-}
 
 /* ---------- rendering ---------- */
 const views=['scan','qr','pages','convert','files','tools'];
@@ -3541,6 +3548,7 @@ const CP_INTRO='I am the Haven Copilot. I know every screen in this app and I ca
 const CP_GUIDE=`You are Copilot inside Haven Scan Tool, a phone app (PWA) for scanning documents. Answer briefly and plainly, as if talking to a busy shop owner. You know these parts of the app:
 SCAN tab: live camera with shutter, Photo or Panorama mode, Auto enhance (white balance, exposure, black and white levels, sharpening), Grid, Light (torch), zoom, tap to focus, import from device, "Just captured" strip (tap to edit, x to delete), and a "Merge pages and convert" button. If the live camera is blocked (for example inside a preview), the shutter opens the phone camera app instead.
 QR tab: reads QR codes and barcodes live or from a picture, classifies them (link, Wi-Fi, contact, email, phone, location, event), never opens anything until tapped, keeps history.
+SEND: Share anywhere opens the Send or save sheet: Share to any app (phone share list that attaches the file: Gmail, Outlook, Yahoo, Zoho, WhatsApp, WhatsApp Business, Xender, Bluetooth, Quick Share, Drive), Email tiles (new message plus saved file to attach), WhatsApp message only, Save to device, Save to folder, Print, Copy text, Send to my PC (ways to reach a computer). Copilot can make a PDF and open it with an app highlighted.
 CROP: the camera finds the page in view (green outline) and each picture is auto-cropped and straightened to the page edges (switch: Auto-crop). Auto-shoot takes the picture when the phone is held steady over a page. The Crop tool (page editor, or Tools > Crop & straighten) lets the user drag four corners and edge dots, Auto-detect, Whole page, Rotate, then Apply. Tools > Auto-crop all does every page. Copilot can crop a page or auto-crop all.
 PAGES tab: grid of all scanned pages. Tap to edit (rotate, crop, filters Original/Enhance/Document/Gray/B&W, Fine-tune sliders, marks: pen, highlighter, text, erase box, signature, select, delete). Select mode: delete, rotate, move earlier/later, Extract. Prepare: page numbers, header, footer, watermark, date stamp, batch rotate and colour. Read: scan to editable text. Print.
 CONVERT tab: From and To with a swap button. From: My scanned pages, JPG, PNG, WEBP, PDF, Word, PowerPoint, TXT, Markdown, HTML, CSV, Excel. To: PDF, searchable PDF, Word (editable or as pictures), RTF, TXT, MD, HTML, CSV, Excel, PowerPoint (editable or as pictures), JPG, PNG, WEBP. Merging many files into one is an option. Picture to text uses text recognition.
@@ -3574,7 +3582,7 @@ const CP_FAQ=[
  [['panorama','wide','stitch'],'Switch the Scan tab to Panorama, tap the shutter, sweep the phone slowly sideways or downwards, then tap the red button. It needs the live camera, which works in the installed app.'],
  [['qr','barcode','code'],'Open the QR tab and point the camera at a code. It tells you what the code holds (link, Wi-Fi, contact, email, phone, location) and nothing opens until you tap it. You can also read a code from a picture.'],
  [['studio','design','sticker','poster','flyer','effects','3d','neon','style','texture','shape','emoji'],'Studio is the design editor in the Tools tab. Add text, pick a style (3D, Neon, Meme, Curved and more), then fine tune with the Text tools: colour, font, curve, stroke, shadow, inner shadow, emboss, perspective and 3D. Add stickers, emojis, shapes, arrows, drawings and pictures, change the background, and use Effects such as vignette and saturation. Export as PNG, JPG, WEBP or PDF, or add the result to your pages.'],
- [['share','whatsapp','email','drive','dropbox','cloud','send'],'After making a file tap Share to open your phone share sheet, then choose WhatsApp, email, Google Drive, Dropbox or any other app. Save puts the file on your device. Everything you make is also kept in the Files tab.'],
+ [['share','whatsapp','email','drive','dropbox','cloud','send','gmail','outlook','yahoo','zoho','xender','bluetooth','nearby','quick share','computer','pc','laptop','mail','business'],'Tap Share on any file and the Send or save sheet opens. Share to any app opens your phone list (Gmail, Outlook, Yahoo, Zoho, WhatsApp, WhatsApp Business, Xender, Bluetooth, Quick Share, Drive, Files) and attaches the file for you. The Email tiles open a new message and save the file so you can attach it with the paperclip. Message only sends text to WhatsApp. Save to device, Save to folder, Print and Copy text are on the same sheet, and Send to my PC lists ways to reach a computer (Quick Share, email yourself, cloud, cable, Bluetooth). I can also open it for you: say "send my pages to WhatsApp" or "email all pages as a PDF".'],
  [['print','printer'],'Use Print in the Pages tab, in the Export sheet, or in the text reader. In the Files tab, Open shows a file in your phone viewer where you can print it.'],
  [['delete','undo','remove','trash'],'Tap the x on a picture or page to delete it. Deleting pages shows an Undo for a few seconds. In the editor, the Delete tool removes a mark.'],
  [['install','pwa','home screen','offline','app'],'Open the web address of the app in Chrome, tap the menu, then Install app or Add to Home screen. After the first visit it works offline. Text reading needs internet the first time only.'],
@@ -3659,12 +3667,16 @@ function cpLocal(raw){
     if(!n)return {say:'There are no pages to read yet. Take or import one first.',steps:[{do:'goto',tab:'scan'}]};
     return {say:`Reading the text on ${cpPagesLabel(pg)}.`,steps:[{do:'read',pages:pg||'all'}]};
   }
+  // send pages somewhere without naming a format: make a PDF and open the send options
+  if(!fmt&&n&&/\b(share|send|email|e-mail|mail|whatsapp|gmail|outlook|yahoo|ymail|zoho|xender|bluetooth|nearby|quick share)\b/.test(T)&&/\b(pages?|scans?|pictures?|photos?|documents?|everything|all|them|it)\b/.test(T)&&!question){
+    const via=cpVia(T);return {say:`Making one PDF from ${cpPagesLabel(pg)} and opening the send options.`,steps:[{do:'export',fmt:'pdf',pages:pg||'all',share:true,via}]};
+  }
   // merge / export / convert pages
-  if(fmt&&/\b(merge|combine|join|bundle|compile|stitch|export|save|share|send|convert|turn|make|create|download|put|read|extract|change|give)\b/.test(T)){
-    const share=/\b(share|send|whatsapp|email|mail)\b/.test(T);
+  if(fmt&&/\b(merge|combine|join|bundle|compile|stitch|export|save|share|send|email|e-mail|mail|whatsapp|gmail|outlook|yahoo|ymail|zoho|xender|bluetooth|convert|turn|make|create|download|put|read|extract|change|give)\b/.test(T)){
+    const share=/\b(share|send|whatsapp|email|e-mail|mail|gmail|outlook|yahoo|ymail|zoho|xender|bluetooth|nearby|quick share)\b/.test(T);
     if(!n)return {say:'There are no pages yet. Take or import some first, then ask me again. To convert a file from your phone, open Convert.',steps:[{do:'goto',tab:'scan'}]};
     const l=FMT[fmt]?FMT[fmt].l:fmt;
-    return {say:`${share?'Making and sharing':'Making'} one ${l} file from ${cpPagesLabel(pg)}.`,steps:[{do:'export',fmt,pages:pg||'all',share}]};
+    return {say:`${share?'Making and sharing':'Making'} one ${l} file from ${cpPagesLabel(pg)}.`,steps:[{do:'export',fmt,pages:pg||'all',share,via:cpVia(T)}]};
   }
   if(/\b(merge|combine|join|bundle)\b/.test(T)&&n)return {say:'Opening the export sheet so you can pick the format for your merged pages.',steps:[{do:'goto',tab:'pages'},{do:'export_dialog'}]};
   // print
@@ -3731,20 +3743,20 @@ async function cpClaude(text){
   if(a<0||b<a)return {say:s.trim()||'I could not work that out. Could you say it another way?',steps:[]};
   try{const j=JSON.parse(s.slice(a,b+1));return {say:String(j.say||''),steps:Array.isArray(j.steps)?j.steps:[]}}catch(e){return {say:s.slice(0,600),steps:[]}}
 }
-async function cpExport(fmt,list,share){
+async function cpExport(fmt,list,share,via){
   if(!list.length)return 'There are no pages yet.';
   const f=FMT[fmt];if(!f)return 'I do not know that format.';
   const ps=progressSheet('Making '+f.l);
   try{
     const items=await convertTray(list,fmt,{...X,fmt,name:'Scan '+stamp(),multi:'zip',quality:.88},fr=>ps.set(fr));
     const recs=await saveToFiles(items);ps.close();
-    if(share)await shareItems(items);else showResult(items,recs);
+    if(share)await shareItems(items,{via});else showResult(items,recs);
     return `Made ${f.l}${items.length>1?' (several files)':''}.`;
   }catch(e){ps.close();throw e}
 }
 const CPA={
   goto:{l:a=>'Open '+a.tab,run:a=>{if(!views.includes(a.tab))return 'Unknown tab.';go(a.tab)}},
-  export:{l:a=>`Make ${FMT[a.fmt]?FMT[a.fmt].l:a.fmt} from ${cpPagesLabel(a.pages)}`,run:a=>cpExport(a.fmt,cpList(a.pages),a.share)},
+  export:{l:a=>`Make ${FMT[a.fmt]?FMT[a.fmt].l:a.fmt} from ${cpPagesLabel(a.pages)}`,run:a=>cpExport(a.fmt,cpList(a.pages),a.share,a.via)},
   export_dialog:{l:()=>'Open export',run:()=>openExport()},
   read:{l:a=>'Read text from '+cpPagesLabel(a.pages),run:async a=>{const l=cpList(a.pages);if(!l.length)return 'No pages yet.';await openReader(l)}},
   rotate:{l:a=>`Rotate ${cpPagesLabel(a.pages)}`,run:async a=>{const d=+a.deg||90;for(const r of cpList(a.pages)){r.rot=(((r.rot||0)+d)%360+360)%360;r.ocr=null;await DB.put('pages',r);await refreshThumb(r)}renderAll()}},
@@ -4242,6 +4254,144 @@ function wireDet(){
     toast(S.autoShoot?'Auto-shoot is on: hold the phone steady over a page and it takes the picture.':'Auto-shoot is off.')};
 }
 
+/* ---------- send hub: mail, WhatsApp, nearby devices, print, save, computer ---------- */
+const SH_ANDROID=/Android/i.test(navigator.userAgent);
+const SH_HOME=window.claude?'':location.origin+location.pathname.replace(/[^/]*$/,'');
+const shExt=n=>(n.split('.').pop()||'').toLowerCase();
+const shMime=it=>it.blob.type||MIME[shExt(it.name)]||'application/octet-stream';
+
+// the phone's own share list: the file is attached for you, whatever app you pick there
+async function sysShare(items,tip){
+  const fs=items.map(f=>new File([f.blob],f.name,{type:shMime(f)}));
+  try{
+    if(navigator.canShare&&navigator.canShare({files:fs})){
+      if(tip)toast(tip);
+      await navigator.share({files:fs,title:fs[0].name});return true;
+    }
+  }catch(e){if(e&&e.name==='AbortError')return true}
+  toast('The share list is not available here. Tap Save to device, then attach the file in the app.');
+  return false;
+}
+async function shareItems(items,opts){openSend(items,opts||{})}
+
+const SH_MAIL={
+  gmail:['✉️','Gmail',(s,b)=>`https://mail.google.com/mail/?view=cm&fs=1&su=${s}&body=${b}`],
+  outlook:['📨','Outlook',(s,b)=>`https://outlook.live.com/mail/0/deeplink/compose?subject=${s}&body=${b}`],
+  yahoo:['💌','Yahoo Mail',(s,b)=>`https://compose.mail.yahoo.com/?subject=${s}&body=${b}`],
+  zoho:['📬','Zoho Mail',()=>`https://mail.zoho.com/zm/#compose`],
+  mail:['📧','Mail app',(s,b)=>`mailto:?subject=${s}&body=${b}`]
+};
+function shOpen(url){
+  const a=document.createElement('a');a.href=url;
+  if(!/^mailto:/.test(url)){a.target='_blank';a.rel='noopener'}
+  a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+}
+async function shText(items,opts){
+  if(opts.text)return opts.text;
+  if(items.length===1&&/^(txt|md|csv)$/.test(shExt(items[0].name))){try{return await items[0].blob.text()}catch(e){}}
+  return '';
+}
+async function printItem(it){
+  const e=shExt(it.name);
+  if(/^(jpg|jpeg|png|webp)$/.test(e)){
+    const u=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(it.blob)});
+    printHtml(`<!doctype html><html><head><meta charset="utf-8"><title>${xe(it.name)}</title><style>@page{margin:8mm}html,body{margin:0;background:#fff}img{display:block;margin:0 auto;max-width:100%;max-height:275mm}</style></head><body><img src="${u}" alt=""></body></html>`);
+  }else if(/^(txt|md|csv)$/.test(e))printText(await it.blob.text(),it.name);
+  else if(e==='html')printHtml(await it.blob.text());
+  else if(e==='pdf'){openBlob({blob:it.blob,type:'application/pdf'});toast('The file opened in your viewer. Tap the three dots, then Print.')}
+  else toast('Word, Excel and other files cannot be printed from here. Make a PDF of it first, then print that.');
+}
+
+const SH_TIPS={
+  nearby:'In the list choose Quick Share (Nearby Share) and pick the other device.',
+  bluetooth:'In the list choose Bluetooth, then the paired device.',
+  xender:'In the list choose Xender, then the person or device to send to.',
+  files:'In the list choose Files, Drive or Save to device.',
+  wa:'In the list choose WhatsApp.',
+  wab:'In the list choose WhatsApp Business.'
+};
+
+function openSend(items,opts={}){
+  if(!items||!items.length){toast('There is nothing to send yet.');return}
+  if(document.getElementById('shSheet'))document.getElementById('shSheet').remove();
+  const sc=document.createElement('div');sc.className='scrim';sc.id='shSheet';
+  const names=items.map(i=>i.name),tot=items.reduce((a,i)=>a+i.blob.size,0);
+  const via=opts.via||'';
+  const tile=(k,em,l,sub)=>`<button class="shtile${via===k?' hot':''}" data-k="${k}"><span class="e">${em}</span><b>${esc(l)}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
+  const canSys=!!(navigator.canShare);
+  sc.innerHTML=`<div class="sheet" role="dialog" aria-label="Send or save"><div class="hd"><h2>📤 Send or save</h2><button class="btn sm" id="shX" aria-label="Close">${ic('close')}</button></div>
+  <div class="bd">
+   <div class="note" id="shSum">${items.length===1?esc(names[0]):items.length+' files'} · ${fmtSize(tot)}</div>
+   <button class="btn primary shbig" id="shSys"><span>📤 Share to any app</span><small>${canSys?'Gmail, Outlook, Yahoo, Zoho, WhatsApp, WhatsApp Business, Xender, Bluetooth, Quick Share, Drive. The file attaches by itself.':'Your phone lists the installed apps and attaches the file. This browser does not offer that list, so use Save to device.'}</small></button>
+   <h3 class="shh">Email</h3>
+   <div class="shgrid">${Object.keys(SH_MAIL).map(k=>tile(k,SH_MAIL[k][0],SH_MAIL[k][1])).join('')}</div>
+   <p class="note shn">Opens a new message with the subject filled in and saves the file to Downloads. Tap the paperclip and pick it. For automatic attaching use Share to any app.</p>
+   <h3 class="shh">WhatsApp</h3>
+   <div class="shgrid">${tile('wa','💬','WhatsApp','Send the file')}${tile('wab','🏪','WhatsApp Business','Send the file')}${tile('watext','✍️','Message only','Text, no file')}</div>
+   <h3 class="shh">Nearby and other devices</h3>
+   <div class="shgrid">${tile('nearby','📡','Quick Share','Nearby phones and PCs')}${tile('bluetooth','🔵','Bluetooth','Paired devices')}${tile('xender','📲','Xender','Fast file transfer')}${tile('files','🗂️','Files and Drive','Folders and cloud')}</div>
+   <h3 class="shh">This device</h3>
+   <div class="shgrid">${tile('save','💾','Save to device','Downloads folder')}${window.showSaveFilePicker?tile('folder','📁','Save to folder','Choose where'):''}${tile('print','🖨️','Print','Printer or PDF')}${(opts.text||/^(txt|md)$/.test(items.length===1?shExt(names[0]):''))?tile('copy','📋','Copy text','To paste anywhere'):''}</div>
+   <h3 class="shh">Computer</h3>
+   <div class="shgrid">${tile('pc','💻','Send to my PC','Ways to do it')}</div>
+   <div class="shpc" id="shPc" hidden>
+    <ol>
+     <li><b>Quick Share.</b> Install Quick Share on the PC and set it to visible. Tap Share to any app, then Quick Share, then the PC.</li>
+     <li><b>Email yourself.</b> Tap Gmail, Outlook or another mail tile above and send it to your own address. Open it on the PC.</li>
+     <li><b>Cloud.</b> Share to Google Drive, OneDrive or Dropbox, then open the same account on the PC.</li>
+     <li><b>Cable.</b> Save to device, plug the phone into the PC, and copy the file from the Downloads folder.</li>
+     <li><b>Bluetooth.</b> Pair the phone with the PC, then use the Bluetooth tile.</li>
+     <li><b>Haven on the PC.</b> Open the same web address of Haven on the computer and install it there too.</li>
+    </ol>
+    <div class="row"><button class="btn sm" id="shLink">🔗 Copy the Haven web address</button></div>
+   </div>
+  </div></div>`;
+  document.body.appendChild(sc);
+  const close=()=>sc.remove();
+  $('#shX',sc).onclick=close;sc.addEventListener('click',e=>{if(e.target===sc)close()});
+  $('#shSys',sc).onclick=()=>sysShare(items);
+  $('#shLink',sc).onclick=async()=>{
+    const u=SH_HOME;
+    if(!u){toast('Use the web address you opened Haven from, then install it on the computer.');return}
+    try{await navigator.clipboard.writeText(u);toast('Copied: '+u)}catch(e){toast('Web address: '+u)}
+  };
+  const saveThenOpen=async(url)=>{shOpen(url);await saveAll(items)};
+  sc.addEventListener('click',async e=>{
+    const b=e.target.closest('.shtile');if(!b)return;const k=b.dataset.k;
+    const txt=(SH_MAIL[k]||k==='watext'||k==='copy')?await shText(items,opts):'';
+    const subject=items.length===1?items[0].name.replace(/\.[^.]+$/,''):`${items.length} files from Haven Scan Tool`;
+    const body=(txt?txt.slice(0,1500)+(txt.length>1500?'…':'')+'\n\n':'')+'Sent from Haven Scan Tool.';
+    const msg=txt?txt.slice(0,1500):`${subject} (scanned with Haven Scan Tool)`;
+    if(SH_MAIL[k]){await saveThenOpen(SH_MAIL[k][2](encodeURIComponent(subject),encodeURIComponent(body)));toast('Message opened. Tap the paperclip and pick '+(items.length>1?'the saved files':names[0])+' from Downloads.');return}
+    if(k==='wa'||k==='wab'){await sysShare(items,SH_TIPS[k]);return}
+    if(k==='watext'){shOpen(`https://wa.me/?text=${encodeURIComponent(msg)}`);return}
+    if(k==='nearby'||k==='bluetooth'||k==='xender'||k==='files'){await sysShare(items,SH_TIPS[k]);return}
+    if(k==='save'){await saveAll(items);return}
+    if(k==='folder'){
+      try{for(const it of items){const h=await window.showSaveFilePicker({suggestedName:it.name});const w=await h.createWritable();await w.write(it.blob);await w.close()}toast('Saved.')}
+      catch(err){if(!err||err.name!=='AbortError')toast('That folder could not be used. Tap Save to device instead.')}
+      return;
+    }
+    if(k==='print'){await printItem(items[0]);if(items.length>1)toast('Printing the first file. Open the others from Files to print them.');return}
+    if(k==='copy'){try{await navigator.clipboard.writeText(txt);toast('Text copied.')}catch(err){toast('Copy is blocked here. Open the text reader and select the text.')}return}
+    if(k==='pc'){const p=$('#shPc',sc);p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  });
+  if(via&&SH_TIPS[via]&&canSys)$('#shSum',sc).textContent+=' · '+SH_TIPS[via].replace('In the list choose','Tap Share to any app, then');
+}
+function cpVia(T){
+  if(/whatsapp business|wa business|whatsapp biz|business whatsapp/.test(T))return 'wab';
+  if(/whatsapp|\bwa\b/.test(T))return 'wa';
+  if(/gmail|google mail/.test(T))return 'gmail';
+  if(/outlook|hotmail|live mail/.test(T))return 'outlook';
+  if(/yahoo|ymail/.test(T))return 'yahoo';
+  if(/zoho/.test(T))return 'zoho';
+  if(/xender/.test(T))return 'xender';
+  if(/bluetooth/.test(T))return 'bluetooth';
+  if(/nearby|quick share/.test(T))return 'nearby';
+  if(/e-?mail|\bmail\b/.test(T))return 'mail';
+  return '';
+}
+
 /* ---------- wiring ---------- */
 function wire(){
   $('#logo').textContent='📓';
@@ -4333,7 +4483,7 @@ async function boot(){
   go(views.includes(h)?h:'scan');
   if(!DB.db)toast('Storage is unavailable here, so pages are kept only until you close this tab.');
   if('serviceWorker' in navigator&&location.protocol.startsWith('http')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
-  window.__docket={docDetect,docWarp,openCrop,autoCropAll,autoCropRec,LV,liveTick,renderAll,openCopilot,cpLocal,CPL,cpRun,openStudio,ST,stText,stApplyPreset,stAddText,stExport,stCompose,encodeBlocks,readTextFile,convertGroup,FMT,toKeys,FROM,docsToBlocks,runTray,getSample,S,addPage,renderPage,buildPDF,encodeCanvases,go,stitchKeys,pnMatch,PN,enhAnalyse,applyEnhance,sharpness};
+  window.__docket={openSend,sysShare,printItem,cpVia,docDetect,docWarp,openCrop,autoCropAll,autoCropRec,LV,liveTick,renderAll,openCopilot,cpLocal,CPL,cpRun,openStudio,ST,stText,stApplyPreset,stAddText,stExport,stCompose,encodeBlocks,readTextFile,convertGroup,FMT,toKeys,FROM,docsToBlocks,runTray,getSample,S,addPage,renderPage,buildPDF,encodeCanvases,go,stitchKeys,pnMatch,PN,enhAnalyse,applyEnhance,sharpness};
 }
 boot();
 })();

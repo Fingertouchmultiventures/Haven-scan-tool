@@ -22,7 +22,7 @@ open('dist/manifest.webmanifest','w').write('''{
   "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
   "shortcuts":[{"name":"Scan","url":"./index.html#scan"},{"name":"Pages","url":"./index.html#pages"}]
 }''')
-open('dist/sw.js','w').write('''const V='haven-v4',SHELL=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
+open('dist/sw.js','w').write('''const V='haven-v5',SHELL=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -47,7 +47,8 @@ WHAT IS INSIDE
   optional auto-shoot when held steady, auto enhance, import, merge bar for many pictures
 - Crop & straighten: drag four corners or edge dots, Auto-detect, Whole page, Rotate (page editor or Tools tab)
 - Convert: JPG, PNG, WEBP, PDF, Word, PowerPoint, TXT, Markdown, HTML, CSV, Excel, and "My scanned pages"
-- Read text from scans (OCR), print, share, save
+- Read text from scans (OCR), print, save
+- Send hub: Gmail, Outlook, Yahoo, Zoho, WhatsApp, WhatsApp Business, Xender, Bluetooth, Quick Share, Files, print, save to device, PC guide
 - QR scanner, page marks (pen, text, signature, erase), Prepare, Extract
 - Studio: layered text, shapes, stickers, effects and export
 - Copilot (sparkle button): type what you want, e.g. "Merge all my pages into a PDF"

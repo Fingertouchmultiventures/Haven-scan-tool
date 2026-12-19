@@ -10,7 +10,8 @@ WHAT IS INSIDE
   optional auto-shoot when held steady, auto enhance, import, merge bar for many pictures
 - Crop & straighten: drag four corners or edge dots, Auto-detect, Whole page, Rotate (page editor or Tools tab)
 - Convert: JPG, PNG, WEBP, PDF, Word, PowerPoint, TXT, Markdown, HTML, CSV, Excel, and "My scanned pages"
-- Read text from scans (OCR), print, share, save
+- Read text from scans (OCR), print, save
+- Send hub: Gmail, Outlook, Yahoo, Zoho, WhatsApp, WhatsApp Business, Xender, Bluetooth, Quick Share, Files, print, save to device, PC guide
 - QR scanner, page marks (pen, text, signature, erase), Prepare, Extract
 - Studio: layered text, shapes, stickers, effects and export
 - Copilot (sparkle button): type what you want, e.g. "Merge all my pages into a PDF"
