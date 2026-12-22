@@ -1,0 +1,7 @@
+{
+  "name": "haven-scan-tool",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Haven Scan Tool (static PWA) with an encrypted short-lived send-to-PC relay",
+  "dependencies": { "@vercel/blob": "^2.3.0" }
+}

@@ -12,6 +12,7 @@ WHAT IS INSIDE
 - Convert: JPG, PNG, WEBP, PDF, Word, PowerPoint, TXT, Markdown, HTML, CSV, Excel, and "My scanned pages"
 - Read text from scans (OCR), print, save
 - Send hub: Gmail, Outlook, Yahoo, Zoho, WhatsApp, WhatsApp Business, Xender, Bluetooth, Quick Share, Files, print, save to device, PC guide
+- Private send-to-PC link: encrypted on the phone, opens once on the computer, deleted within an hour (needs the web version with its api folder)
 - QR scanner, page marks (pen, text, signature, erase), Prepare, Extract
 - Studio: layered text, shapes, stickers, effects and export
 - Copilot (sparkle button): type what you want, e.g. "Merge all my pages into a PDF"
